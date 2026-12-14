@@ -1,0 +1,7 @@
+# Skills de agentes instaladas por ferramenta externa
+.agents
+.claude
+
+# Arquivos gerados automaticamente
+package-lock.json
+skills-lock.json
