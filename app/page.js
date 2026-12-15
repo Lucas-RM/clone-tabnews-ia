@@ -29,6 +29,9 @@ async function TotalConteudos() {
 }
 
 export default function Home() {
+  // Quebra proposital para verificar que o CI detecta a falha.
+  throw new Error("Home quebrada de propósito");
+
   return (
     <main>
       <Confetti />
