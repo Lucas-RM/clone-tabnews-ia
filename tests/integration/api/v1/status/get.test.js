@@ -25,4 +25,9 @@ describe("GET /api/v1/status", () => {
     });
     expect(body.dependencies.database.version).toBe("19.0");
   });
+
+  // Sem expect de propósito para testar o CI.
+  test("responde a requisição", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
 });
