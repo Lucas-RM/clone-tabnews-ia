@@ -1,9 +1,15 @@
 import { defineConfig, globalIgnores } from "eslint/config";
+import vitest from "@vitest/eslint-plugin";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import prettier from "eslint-config-prettier/flat";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
+  {
+    files: ["tests/**/*.test.js"],
+    plugins: { vitest },
+    rules: vitest.configs.recommended.rules,
+  },
   prettier,
   // Override default ignores of eslint-config-next.
   globalIgnores([
