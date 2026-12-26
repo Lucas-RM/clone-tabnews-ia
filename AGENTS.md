@@ -49,3 +49,21 @@ npm run services:up    # sobe o Postgres local (Docker) definido em infra/compos
 npm run services:stop  # para o container do Postgres
 npm run services:down  # remove o container do Postgres
 ```
+
+## Fluxo de trabalho (GitHub Flow)
+
+Siga o [GitHub Flow](https://docs.github.com/pt/get-started/using-github/github-flow): a `main` está sempre pronta para deploy, e toda mudança entra por um pull request.
+
+1. Antes de criar a branch, atualize a `main` local: `git checkout main && git pull`.
+2. Crie uma branch a partir dessa `main` atualizada, com um nome que descreva a mudança (por exemplo, `feat/api-v1-users` ou `docs/github-flow`). Nunca faça commit direto na `main`.
+3. Faça os commits na branch e envie para o GitHub com `git push -u origin <branch>`.
+4. Abra um pull request para a `main` e espere o CI passar.
+5. Depois do merge, apague a branch remota e a local, e atualize a `main`:
+
+   ```bash
+   git checkout main && git pull
+   git push origin --delete <branch>
+   git branch -d <branch>
+   ```
+
+   Se o merge foi feito com `gh pr merge --delete-branch`, as duas branches já foram apagadas, e basta atualizar a `main`.
